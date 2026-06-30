@@ -36,3 +36,11 @@ function champObligatoire(string $value, string $message): bool {
     }
     return true;
 }
+function rechercheCategorieParCle(array $categories, string $key, string $value): int|bool {
+    foreach ($categories as $index => $categorie) {
+        if (($categorie[$key]) === $value) {
+            return $index;
+        }
+    }
+    return false;
+}
