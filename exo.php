@@ -21,3 +21,44 @@ foreach ($categories as $categorie) {
         echo $categorie["nom"]."\n";
     }
 }
+
+$codeIsValid = true;
+do {
+    $code = readline("saisir le code :");
+    if (empty($code)) {
+        echo "le code est obligatoire \n";
+        $codeIsValid = false;
+    } else {
+        $codeIsValid = true;
+        foreach ($categories as $categorie) {
+            if (($categorie["code"]) === $code) {
+                $codeIsValid = false;
+                echo "le code existe deja ...\n";
+            }
+        }
+    }
+} while (!$codeIsValid);
+
+$nomIsValid = true;
+do {
+    $nom = readline("saisir le nom : ");
+    if (empty($nom)) {
+        echo "le nom est obligatoire \n";
+        $nomIsValid = false;
+    } else {
+        $nomIsValid = true;
+        foreach ($categories as $categorie) {
+            if (($categorie["nom"]) === $nom) {
+                $nomIsValid = false;
+                echo "le nom existe deja ...\n";
+            }
+        }
+    }
+} while (!$nomIsValid);
+
+$categorie = [
+    "code" => $code,
+    "nom" => $nom,
+    "produits" => []
+];
+$categories[] = $categorie;
